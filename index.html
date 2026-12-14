@@ -3,181 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MMFI — Algoritmik İşlem Araştırması</title>
-<meta name="description" content="MMFI: bağımsız algoritmik işlem araştırma ve eğitim projesi. Strateji anlatımları, test sonuçları ve videolar.">
+<title>MMFI — Multi Money Flow Index | Kantitatif Piyasa Araştırması</title>
+<meta name="description" content="MMFI: BIST 100, S&amp;P 500, Altın, Gümüş ve kripto piyasalarda gerçek verili likidite akışı, algoritmik strateji testleri ve canlı gölge takip.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0c0a1d;--tx:#3b3a4f;--mu:#6b6a80;--bg:#f4f3f9;--card:#fff;--line:#e4e2ef;
-  --v1:#6d28d9;--v2:#4f46e5;--v3:#0ea5e9;--lime:#a3e635;--pos:#059669;--neg:#dc2626;
-  --grad:linear-gradient(120deg,#7c3aed 0%,#4f46e5 45%,#0ea5e9 100%);
+  --navy:#040b16;--navy2:#0a1529;--ink:#0b1324;--tx:#334155;--mu:#64748b;--bg:#f5f7fc;--card:#ffffff;--line:#e2e8f0;
+  --cyan:#38bdf8;--em:#10b981;--em2:#34d399;--gold:#fbbf24;--pos:#059669;--neg:#dc2626;
+  --grad:linear-gradient(120deg,#0ea5e9 0%,#10b981 60%,#f59e0b 100%);
+  --grad-text:linear-gradient(110deg,#0284c7 0%,#059669 100%);
   --r:20px;--r-sm:12px;
   --disp:"Plus Jakarta Sans",Inter,sans-serif;
   --sans:Inter,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-.nw{white-space:nowrap}
 html{scroll-behavior:smooth}
 html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--em2);outline-offset:3px;border-radius:8px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;font:600 15px var(--sans);transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+body.lang-tr [data-lang-block="en"]{display:none!important}
+body.lang-en [data-lang-block="tr"]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:99px;font:600 14.5px var(--sans);transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap;cursor:pointer;border:0}
 .btn:hover{transform:translateY(-2px)}
-.btn-lime{background:var(--lime);color:var(--ink)}
-.btn-lime:hover{box-shadow:0 10px 30px -8px rgba(163,230,53,.7)}
-.btn-glass{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.btn-glass:hover{background:rgba(255,255,255,.2)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{box-shadow:0 10px 24px -10px rgba(12,10,29,.6)}
+.btn-em{background:linear-gradient(120deg,#10b981,#34d399);color:#04120c;font-weight:700}
+.btn-em:hover{box-shadow:0 12px 30px -8px rgba(16,185,129,.65)}
+.btn-glass{background:rgba(255,255,255,.09);color:#f8fafc;border:1px solid rgba(255,255,255,.24)}
+.btn-glass:hover{background:rgba(255,255,255,.16)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{box-shadow:0 10px 24px -10px rgba(4,11,22,.6)}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn-ghost:hover{border-color:var(--ink)}
-.btn svg{width:17px;height:17px}
 
-/* giriş */
-.hero{position:relative;color:#fff;background:#140f33;overflow:hidden;padding-bottom:120px}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(14,165,233,.55),transparent 60%),radial-gradient(800px 600px at 10% 90%,rgba(124,58,237,.65),transparent 60%),radial-gradient(600px 400px at 50% 40%,rgba(79,70,229,.45),transparent 70%)}
-.hero > *{position:relative}
-.top{display:flex;align-items:center;gap:28px;height:80px}
-.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--disp);letter-spacing:-.01em}
-.logo{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--v2);display:grid;place-items:center;font:700 17px var(--disp)}
-.nav{display:flex;gap:6px;margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px;border-radius:99px}
-.nav a{font-size:14px;font-weight:500;padding:8px 16px;border-radius:99px;color:rgba(255,255,255,.85);transition:background .15s,color .15s}
-.nav a:hover{background:#fff;color:var(--ink)}
-.top .btn{height:42px;padding:0 18px;font-size:14px}
-.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:72px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
-.badge b{background:var(--lime);color:var(--ink);padding:2px 10px;border-radius:99px;font-size:12px}
-h1{font:800 clamp(40px,6.4vw,80px)/1 var(--disp);letter-spacing:-.025em;margin:24px 0 24px}
-h1 span{color:var(--lime)}
-.lead{font-size:18.5px;line-height:1.6;color:rgba(255,255,255,.82);max-width:540px;margin:0 0 34px}
+/* Üst uyarı bandı */
+.ubant{background:#02060d;color:#cbd5e1;font:600 13px/1.4 var(--sans);text-align:center;padding:9px 16px;border-bottom:1px solid rgba(56,189,248,.18)}
+.ubant a{color:#6ee7b7;text-decoration:underline;margin-left:6px}
+
+/* Hero / Üst alan */
+.hero{position:relative;color:#f8fafc;background:var(--navy);overflow:hidden;padding-bottom:124px}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(920px 520px at 86% 14%,rgba(56,189,248,.24),transparent 62%),
+  radial-gradient(840px 560px at 14% 88%,rgba(16,185,129,.22),transparent 62%),
+  radial-gradient(520px 360px at 56% 52%,rgba(251,191,36,.10),transparent 68%),
+  linear-gradient(180deg,rgba(4,11,22,.4) 0%,rgba(4,11,22,.96) 100%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse 85% 75% at 50% 45%,#000 40%,transparent 100%);pointer-events:none}
+.hero > *{position:relative;z-index:1}
+
+.top{display:flex;align-items:center;gap:20px;height:82px}
+.brand{display:flex;align-items:center;gap:11px;font:800 20px var(--disp);letter-spacing:-.01em;color:#f8fafc}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#0f172a,#040b16);border:1.5px solid rgba(52,211,153,.65);color:#6ee7b7;display:grid;place-items:center;font:800 17px var(--disp);box-shadow:0 0 20px rgba(56,189,248,.22)}
+.nav{display:flex;gap:4px;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px;border-radius:99px}
+.nav a{font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:99px;color:rgba(248,250,252,.82);transition:background .15s,color .15s}
+.nav a:hover{background:#f8fafc;color:var(--navy)}
+.lang-sw{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:4px;border-radius:99px;gap:2px}
+.lang-sw button{border:0;background:transparent;color:rgba(248,250,252,.72);font:700 12.5px var(--sans);padding:6px 12px;border-radius:99px;cursor:pointer;transition:background .15s,color .15s}
+.lang-sw button.active{background:#38bdf8;color:#04111d}
+.top .btn{height:40px;padding:0 16px;font-size:13.5px}
+
+.hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;padding-top:54px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:6px 15px 6px 6px;border-radius:99px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.4);color:#d1fae5}
+.badge b{background:linear-gradient(120deg,#34d399,#fbbf24);color:#04120c;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;letter-spacing:.03em}
+h1{font:800 clamp(36px,5.4vw,66px)/1.03 var(--disp);letter-spacing:-.025em;margin:22px 0 20px}
+h1 span{background:linear-gradient(90deg,#38bdf8,#6ee7b7,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17.5px;line-height:1.65;color:rgba(226,232,240,.84);max-width:560px;margin:0 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.bigstats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.bs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:24px;backdrop-filter:blur(8px)}
-.bs.wide{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.bs small{display:block;font-size:13px;color:rgba(255,255,255,.7);font-weight:500}
-.bs b{display:block;font:700 clamp(40px,5vw,64px)/1 var(--disp);letter-spacing:-.04em;margin:10px 0 6px}
-.bs.wide b{font-size:clamp(56px,8vw,104px);background:linear-gradient(90deg,#fff,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bs em{font-style:normal;font-size:13px;color:rgba(255,255,255,.65)}
-.vs{text-align:right;font-size:14px;color:rgba(255,255,255,.75);padding-bottom:14px}
-.vs strong{display:block;font:700 30px var(--disp);color:#fff}
 
-/* bölüm başlıkları */
-section.sec{padding:110px 0}
-.head{text-align:center;max-width:720px;margin:0 auto 56px}
-.chip{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font:800 clamp(32px,4.6vw,54px)/1.08 var(--disp);letter-spacing:-.025em;color:var(--ink);margin:12px 0 16px}
-.head p{margin:0;font-size:17px;color:var(--mu)}
+.bigstats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bs{background:rgba(15,23,42,.68);border:1px solid rgba(56,189,248,.22);border-radius:var(--r);padding:22px;backdrop-filter:blur(10px);box-shadow:0 20px 50px -28px rgba(0,0,0,.85)}
+.bs.wide{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-color:rgba(52,211,153,.35)}
+.bs small{display:block;font-size:12.5px;color:#94a3b8;font-weight:600;letter-spacing:.02em}
+.bs b{display:block;font:800 clamp(34px,4vw,52px)/1 var(--disp);letter-spacing:-.035em;margin:8px 0 6px;color:#f8fafc}
+.bs.wide b{font-size:clamp(46px,5.8vw,74px);background:linear-gradient(90deg,#f8fafc,#6ee7b7,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bs em{font-style:normal;font-size:12.5px;color:#94a3b8;display:block}
+.vs{text-align:right;font-size:13px;color:#cbd5e1;padding-bottom:6px;white-space:nowrap}
+.vs strong{display:block;font:800 26px var(--disp);color:#fbbf24}
 
-/* stratejiler: kartlar hero'nun üstüne biner */
-#stratejiler{padding-top:0;margin-top:-64px;position:relative}
-.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:24px}
-.sc{background:var(--card);border-radius:var(--r);padding:32px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(40,20,120,.35);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.sc:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 34px 70px -30px rgba(40,20,120,.45)}
+/* Bölüm başlıkları */
+section.sec{padding:96px 0}
+.head{text-align:center;max-width:740px;margin:0 auto 48px}
+.chip{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:800 clamp(30px,4.2vw,48px)/1.1 var(--disp);letter-spacing:-.025em;color:var(--ink);margin:10px 0 14px}
+.head p{margin:0;font-size:16.5px;color:var(--mu)}
+
+/* Strateji & Araştırma Kartları */
+#stratejiler{padding-top:0;margin-top:-64px;position:relative;z-index:2}
+.strats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 24px 60px -34px rgba(4,11,22,.22);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 32px 70px -30px rgba(4,11,22,.28)}
 .sc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.ico{width:48px;height:48px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
-.ico svg{width:24px;height:24px}
-.src{font-size:12.5px;color:var(--mu);text-align:right;max-width:200px}
-.sc h3{font:700 28px/1.15 var(--disp);letter-spacing:-.02em;color:var(--ink);margin:20px 0 8px}
-.sc .desc{margin:0 0 18px;color:var(--tx);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
-.tags span{font-size:12.5px;font-weight:600;color:var(--v2);background:#eef0ff;padding:5px 11px;border-radius:99px}
-.hl{display:flex;align-items:flex-end;gap:16px;padding:22px 24px;border-radius:var(--r-sm);background:linear-gradient(120deg,#f5f0ff,#eef7ff);margin-bottom:12px;flex-wrap:wrap}
-.hl b{font:700 64px/0.9 var(--disp);letter-spacing:-.045em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hl span{font-size:14px;color:var(--tx);padding-bottom:6px}
-.hl span strong{display:block;color:var(--ink);font-size:15px}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
-.mini div{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px}
-.mini small{display:block;font-size:12px;color:var(--mu);font-weight:500}
-.mini b{display:block;font:700 22px var(--disp);color:var(--ink);letter-spacing:-.02em;margin-top:2px}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--navy2);border:1px solid rgba(56,189,248,.35);display:grid;place-items:center;color:#6ee7b7;flex:none}
+.ico svg{width:22px;height:22px}
+.src{font-size:12px;color:var(--mu);text-align:right;max-width:240px;font-weight:600}
+.sc h3{font:800 24px/1.2 var(--disp);letter-spacing:-.02em;color:var(--ink);margin:18px 0 8px}
+.sc .desc{margin:0 0 16px;color:var(--tx);font-size:14.8px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:12px;font-weight:600;color:#0369a1;background:#e0f2fe;padding:4px 10px;border-radius:99px}
+.tags span.gold{color:#92400e;background:#fef3c7}
+.tags span.em{color:#065f46;background:#d1fae5}
+.canli-satir{margin:0 0 12px;font-size:13.5px;color:var(--tx);background:#f0fdf4;border:1px solid #bbf7d0;border-radius:var(--r-sm);padding:10px 14px}
+.hl{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:var(--r-sm);background:linear-gradient(125deg,#040b16,#0d1b33);color:#f8fafc;margin-bottom:12px;flex-wrap:wrap}
+.hl b{font:800 44px/0.95 var(--disp);letter-spacing:-.04em;background:linear-gradient(90deg,#38bdf8,#6ee7b7,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl span{font-size:13.5px;color:#cbd5e1}
+.hl span strong{display:block;color:#fff;font-size:14.5px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.mini div{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px}
+.mini small{display:block;font-size:11.5px;color:var(--mu);font-weight:600}
+.mini b{display:block;font:700 18.5px var(--disp);color:var(--ink);letter-spacing:-.02em;margin-top:2px}
 .mini b.pos{color:var(--pos)}.mini b.neg{color:var(--neg)}
-.mini em{display:block;font-style:normal;font-size:12px;color:var(--mu)}
+.mini em{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.disc{font-size:12.5px;color:var(--mu);margin:16px 0 0}
+.disc{font-size:12px;color:var(--mu);margin:14px 0 0}
 
-/* videolar */
+/* Videolar */
 #videolar{background:#fff}
-.vg{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.vc{grid-column:span 2;display:block;border-radius:var(--r);overflow:hidden;background:var(--bg);transition:transform .2s}
+.vg{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.vc{grid-column:span 2;display:block;border-radius:var(--r);overflow:hidden;background:var(--bg);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
 .vc:nth-child(-n+2){grid-column:span 3}
-.vc:hover{transform:translateY(-4px)}
-.vt{position:relative;aspect-ratio:16/9;overflow:hidden;background:#ddd}
+.vc:hover{transform:translateY(-4px);box-shadow:0 20px 44px -26px rgba(4,11,22,.32)}
+.vt{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a1529}
 .vt img{width:100%;height:100%;object-fit:cover}
-.vt:after{content:"";position:absolute;inset:0;background:rgba(12,10,29,.35);opacity:0;transition:opacity .2s}
+.vt:after{content:"";position:absolute;inset:0;background:rgba(4,11,22,.38);opacity:0;transition:opacity .2s}
 .vc:hover .vt:after{opacity:1}
-.pb{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:700}
+.pb{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%) scale(.86);opacity:0;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center}
 .vc:hover .pb{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.pb i{width:52px;height:52px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-.pb i:after{content:"";border-left:14px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
-.vb{padding:16px 20px 20px}
-.vb small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--v2)}
-.vb h4{font:600 17px/1.35 var(--disp);color:var(--ink);margin:6px 0 0;letter-spacing:-.01em}
-.pls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
-.pl{border-radius:var(--r-sm);padding:20px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.pb i{width:54px;height:54px;border-radius:50%;background:linear-gradient(120deg,#10b981,#34d399);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.pb i:after{content:"";border-left:15px solid #04120c;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:3px}
+.vb{padding:15px 18px 18px}
+.vb small{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#0284c7}
+.vb h4{font:700 16.5px/1.35 var(--disp);color:var(--ink);margin:5px 0 0;letter-spacing:-.01em}
+.pls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.pl{border-radius:var(--r-sm);padding:20px;color:#fff;min-height:114px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s;border:1px solid rgba(255,255,255,.12)}
 .pl:hover{transform:translateY(-3px)}
-.pl b{font:700 18px var(--disp);letter-spacing:-.01em}
+.pl b{font:700 17.5px var(--disp);letter-spacing:-.01em}
 .pl span{font-size:13px;opacity:.85}
-.pl:nth-child(1){background:linear-gradient(135deg,#7c3aed,#4f46e5)}
-.pl:nth-child(2){background:linear-gradient(135deg,#4f46e5,#0284c7)}
-.pl:nth-child(3){background:linear-gradient(135deg,#0369a1,#0d9488)}
-.pl:nth-child(4){background:linear-gradient(135deg,#1e1b4b,#6d28d9)}
-.center{text-align:center;margin-top:44px}
+.pl:nth-child(1){background:linear-gradient(135deg,#040b16,#0c4a6e)}
+.pl:nth-child(2){background:linear-gradient(135deg,#064e3b,#047857)}
+.pl:nth-child(3){background:linear-gradient(135deg,#0f172a,#1d4ed8)}
+.pl:nth-child(4){background:linear-gradient(135deg,#1e1b4b,#0369a1)}
+.center{text-align:center;margin-top:38px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 
-/* yöntem */
-.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.mc{background:#fff;border-radius:var(--r);padding:28px 24px;border:1px solid var(--line);transition:border-color .2s}
-.mc:hover{border-color:var(--v2)}
-.mc .n{font:700 44px/1 var(--disp);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mc h3{font:700 19px var(--disp);color:var(--ink);margin:18px 0 8px}
-.mc p{margin:0;font-size:14.5px}
-.band{margin-top:20px;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:3fr 1.3fr;font-weight:600;font-size:14px}
+/* Hakkımızda & Yöntem */
+.hakkimizda-metin{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px}
+.hm-kutu{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.hm-kutu h3{font:700 20px var(--disp);color:var(--ink);margin:0 0 10px}
+.hm-kutu p{margin:0 0 10px;font-size:15px}
+.hm-kutu p:last-child{margin-bottom:0}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mc{background:#fff;border-radius:var(--r);padding:26px 22px;border:1px solid var(--line);transition:border-color .2s}
+.mc:hover{border-color:#0284c7}
+.mc .n{font:800 40px/1 var(--disp);letter-spacing:-.04em;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mc h3{font:700 18.5px var(--disp);color:var(--ink);margin:14px 0 8px}
+.mc p{margin:0;font-size:14.2px}
+.band{margin-top:20px;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:3fr 1.4fr;font-weight:600;font-size:14px}
 .band div{padding:18px 22px}
-.band .a{background:#e9e7f5;color:var(--ink)}
-.band .b{background:var(--ink);color:var(--lime)}
-.band small{display:block;font-weight:500;font-size:12.5px;opacity:.75;margin-top:2px}
-.durust{margin:20px auto 0;max-width:860px;background:#fff8e6;border:1px solid #f3d27a;border-radius:var(--r-sm);padding:16px 20px;font-size:14.5px;color:var(--tx)}
-.durust b{color:var(--ink)}
+.band .a{background:#e2e8f0;color:var(--ink)}
+.band .b{background:var(--navy);color:#6ee7b7}
+.band small{display:block;font-weight:500;font-size:12.5px;opacity:.8;margin-top:2px}
+.durust{margin:20px auto 0;max-width:920px;background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--r-sm);padding:16px 20px;font-size:14.5px;color:var(--tx)}
+.durust b{color:#78350f}
 
-/* canlı gölge testler (site/golge_ozet.py haftada bir doldurur) */
-#canli{background:#fff}
-.gtab{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--bg);border-radius:var(--r);overflow:hidden}
-.gtab th,.gtab td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
-.gtab th{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);background:#f1effa}
-.gtab td.s{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gtab .pos{color:var(--pos);font-weight:700}.gtab .neg{color:var(--neg);font-weight:700}
-.gtab tr.top td{font-weight:700;background:#f1effa}
-.gkap{overflow-x:auto;border-radius:var(--r)}
-.gnot{font-size:13px;color:var(--mu);margin:14px 0 0}
-.gozet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
-.gozet div{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:18px}
-.gozet small{display:block;font-size:12.5px;color:var(--mu);font-weight:600}
-.gozet b{display:block;font:700 30px var(--disp);color:var(--ink);letter-spacing:-.02em;margin:4px 0 2px}
-.gozet em{font-style:normal;font-size:12.5px;color:var(--mu)}
-.canli-satir{margin:0 0 12px;font-size:14px;color:var(--tx);background:#f5f7ff;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px}
-@media (max-width:720px){.gozet{grid-template-columns:1fr}}
+/* Katkı & Uyarı */
+.katki{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start;max-width:1080px;margin:0 auto}
+.katki .metin h2{font:800 clamp(26px,3.2vw,38px)/1.12 var(--disp);color:var(--ink);margin:10px 0 14px}
+.katki .metin p{color:var(--tx);font:400 15.8px/1.65 var(--sans);margin:0 0 12px}
+.katki .metin ul{margin:6px 0 0;padding-left:20px;color:var(--tx);font:400 15px/1.65 var(--sans)}
+.kform{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 18px 40px rgba(4,11,22,.08)}
+.kform label{display:block;font:600 13px/1.3 var(--sans);color:var(--ink);margin:0 0 6px}
+.kform input,.kform select,.kform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font:400 15px/1.4 var(--sans);color:var(--ink);background:#f8fafc;margin:0 0 14px}
+.kform textarea{min-height:132px;resize:vertical}
+.kform button{width:100%;border:0;border-radius:999px;padding:14px 18px;font:700 15px/1 var(--sans);color:#04120c;background:linear-gradient(120deg,#10b981,#34d399);cursor:pointer}
+.kform small{display:block;margin-top:10px;color:var(--mu);font:400 12.5px/1.5 var(--sans)}
 
-/* alt bilgi */
-footer{background:var(--ink);color:rgba(255,255,255,.75);padding:80px 0 44px}
-.fcta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.12)}
-.fcta h3{font:700 clamp(28px,3.6vw,42px)/1.1 var(--disp);color:#fff;margin:0;letter-spacing:-.03em;max-width:620px}
-.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-top:48px}
-.fg h5{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 14px}
+.uyari{background:#fff7ed;border:2px solid #fb923c;border-radius:var(--r);padding:32px 36px;max-width:980px;margin:0 auto}
+.uyari h2{font:800 clamp(24px,3vw,32px)/1.15 var(--disp);color:#9a3412;margin:0 0 14px;display:flex;gap:12px;align-items:center}
+.uyari ul{margin:0;padding-left:20px;color:#431407;font:400 15.5px/1.65 var(--sans)}
+.uyari li{margin:8px 0}.uyari li b{color:#7c2d12}
+.uyari .son{margin:18px 0 0;font:600 14px/1.5 var(--sans);color:#9a3412}
+
+/* Footer */
+footer{background:var(--navy);color:rgba(226,232,240,.78);padding:76px 0 44px;border-top:1px solid rgba(56,189,248,.16)}
+.fcta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fcta h3{font:700 clamp(26px,3.4vw,38px)/1.12 var(--disp);color:#fff;margin:0;letter-spacing:-.025em;max-width:620px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-top:42px}
+.fg h5{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin:0 0 14px}
 .fg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.fg a{color:#fff;font-size:15px;transition:color .15s}
-.fg a:hover{color:var(--lime)}
-.fg p{font-size:14.5px;margin:14px 0 0;max-width:340px}
-.legal{margin-top:48px;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.55)}
-.legal p{margin:0 0 10px;max-width:900px}
+.fg a{color:#f8fafc;font-size:14.5px;transition:color .15s}
+.fg a:hover{color:#6ee7b7}
+.fg p{font-size:14.2px;margin:14px 0 0;max-width:340px}
+.legal{margin-top:44px;font-size:12.5px;line-height:1.7;color:#94a3b8}
+.legal p{margin:0 0 10px;max-width:920px}
 
 @media (max-width:1000px){
-  .hero-in{grid-template-columns:1fr;padding-top:48px}
-  .mg{grid-template-columns:1fr 1fr}
-  .pls{grid-template-columns:1fr 1fr}
+  .hero-in,.strats,.hakkimizda-metin{grid-template-columns:1fr}
+  .mg,.pls{grid-template-columns:1fr 1fr}
   .vg{grid-template-columns:1fr 1fr}
   .vc,.vc:nth-child(-n+2){grid-column:span 1}
   .vc:first-child{grid-column:1/-1}
@@ -187,101 +214,95 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:80px 0 44px}
 @media (max-width:720px){
   .wrap{padding:0 16px}
   .nav{display:none}
-  .top .btn{margin-left:auto}
-  .hero{padding-bottom:96px}
-  .lead{font-size:16.5px}
-  .bs{padding:18px}
+  .lang-sw{margin-left:auto}
+  .hero{padding-bottom:92px}
+  .mg,.vg,.pls,.band,.katki,.fg{grid-template-columns:1fr}
+  .mini{grid-template-columns:repeat(3,1fr);gap:6px}
+  .mini b{font-size:16px}
   .bs.wide{flex-direction:column;align-items:flex-start}
   .vs{text-align:left;padding-bottom:0}
-  section.sec{padding:72px 0}
-  #stratejiler{padding-top:0}
+  section.sec{padding:68px 0}
   .sc{padding:22px 18px}
-  .hl b{font-size:52px}
-  .mini{gap:8px}
-  .mini div{padding:10px}
-  .mini b{font-size:18px}
-  .mg{grid-template-columns:1fr}
-  .vg{grid-template-columns:1fr 1fr;gap:12px}
-  .vc{border-radius:14px}
-  .vb{padding:12px 12px 14px}
-  .vb small{font-size:10.5px}
-  .vb h4{font-size:14px}
-  .vc:first-child .vb h4{font-size:17px}
-  .pls{grid-template-columns:1fr 1fr;gap:10px}
-  .pl{min-height:96px;padding:14px}
-  .pl b{font-size:15px}
-  .pl span{font-size:12px}
-  .band{grid-template-columns:1fr}
-  .acts .btn{flex:1 1 100%}
-  .mini small{font-size:11px;white-space:nowrap}
-  .center .btn{white-space:normal;height:auto;padding:14px 22px;text-align:center}
-  .fg{grid-template-columns:1fr}
+  .uyari{padding:22px 18px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-
-/* 12.10 yasal uyarı */
-.ubant{background:#0c0a1d;color:#e9e7ff;font:600 13px/1.4 var(--sans);text-align:center;padding:9px 16px}
-.ubant a{color:#a5f3fc;text-decoration:underline}
-.uyari{background:#fff7ed;border:2px solid #fb923c;border-radius:var(--r);padding:32px 36px;max-width:980px;margin:0 auto}
-.uyari h2{font:800 clamp(24px,3vw,32px)/1.15 var(--disp);color:#9a3412;margin:0 0 14px;display:flex;gap:12px;align-items:center}
-.uyari ul{margin:0;padding-left:20px;color:#431407;font:400 16px/1.65 var(--sans)}
-.uyari li{margin:8px 0}.uyari li b{color:#7c2d12}
-.uyari .son{margin:18px 0 0;font:600 14px/1.5 var(--sans);color:#9a3412}
-@media (max-width:640px){.uyari{padding:22px 18px}.uyari ul{font-size:15px}}
-
-/* 12.10 katkı */
-.katki{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start;max-width:1080px;margin:0 auto}
-.katki .metin h2{font:800 clamp(26px,3.2vw,38px)/1.12 var(--disp);color:var(--ink);margin:10px 0 14px}
-.katki .metin p{color:var(--tx);font:400 16px/1.65 var(--sans);margin:0 0 12px}
-.katki .metin ul{margin:6px 0 0;padding-left:20px;color:var(--tx);font:400 15px/1.6 var(--sans)}
-.kform{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 18px 40px rgba(12,10,29,.08)}
-.kform label{display:block;font:600 13px/1.3 var(--sans);color:var(--ink);margin:0 0 6px}
-.kform input,.kform select,.kform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;font:400 15px/1.4 var(--sans);color:var(--ink);background:#fbfaff;margin:0 0 16px}
-.kform textarea{min-height:150px;resize:vertical}
-.kform input:focus,.kform select:focus,.kform textarea:focus{outline:2px solid #7c3aed;border-color:transparent}
-.kform button{width:100%;border:0;border-radius:999px;padding:14px 18px;font:700 15px/1 var(--sans);color:#fff;background:var(--grad);cursor:pointer}
-.kform small{display:block;margin-top:10px;color:var(--mu);font:400 12.5px/1.5 var(--sans)}
-@media (max-width:860px){.katki{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="lang-tr">
 
-<div class="ubant" role="note">⚠ Bu site eğitim amaçlıdır · Yatırım tavsiyesi içermez · Tüm işlemlerin riski size aittir — <a href="#uyari">uyarıyı oku</a></div>
+<div class="ubant" role="note">
+  <span data-tr="⚠ Bu site eğitim ve araştırma amaçlıdır · Yatırım tavsiyesi içermez · Tüm işlemlerin riski size aittir"
+        data-en="⚠ Educational &amp; research project only · Not investment advice · All trading risk is yours">
+    ⚠ Bu site eğitim ve araştırma amaçlıdır · Yatırım tavsiyesi içermez · Tüm işlemlerin riski size aittir
+  </span>
+  <a href="#uyari" data-tr="uyarıyı oku" data-en="read warning">uyarıyı oku</a>
+</div>
+
 <header class="hero">
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="#"><span class="logo">M</span>MMFI</a>
+      <a class="brand" href="#"><span class="logo" aria-hidden="true">M</span>MMFI</a>
       <nav class="nav" aria-label="Ana menü">
-        <a href="#stratejiler">Stratejiler</a>
-        <a href="#canli">Canlı test</a>
-        <a href="#videolar">Videolar</a>
-        <a href="#yontem">Yöntem</a>
-        <a href="#katki">Katkı</a>
-        <a href="#uyari">Uyarı</a>
-        <a href="#iletisim">İletişim</a>
+        <a href="#stratejiler" data-tr="Araştırmalar" data-en="Research">Araştırmalar</a>
+        <a href="#videolar" data-tr="Videolar" data-en="Videos">Videolar</a>
+        <a href="#hakkimizda" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+        <a href="#yontem" data-tr="Yöntem" data-en="Method">Yöntem</a>
+        <a href="#katki" data-tr="Katkı" data-en="Contribute">Katkı</a>
+        <a href="#uyari" data-tr="Uyarı" data-en="Warning">Uyarı</a>
       </nav>
-      <a class="btn btn-lime" href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">YouTube</a>
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button type="button" id="btnTr" class="active" onclick="setLang('tr')">TR</button>
+        <button type="button" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="btn btn-em" id="topYtBtn" href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener"
+         data-tr="YouTube TR" data-en="YouTube EN">YouTube TR</a>
     </div>
+
     <div class="hero-in">
       <div>
-        <span class="badge"><b>Yeni</b>Onaylı Likidite Süpürmesi videosu yayında</span>
-        <h1>Videoda izle.<br><span>Nasıl çalıştığını öğren.</span><br>Kendin test et.</h1>
-        <p class="lead">MMFI, algoritmik işlem stratejilerini komisyon dahil test eden, sonra da gerçek emir açmadan canlı gölge testte izleyen bağımsız bir araştırma ve eğitim projesidir. İşe yaramayanları da yayımlıyoruz.</p>
+        <span class="badge">
+          <b data-tr="GERÇEK VERİ · TEST EDİLDİ" data-en="REAL DATA · TESTED">GERÇEK VERİ · TEST EDİLDİ</b>
+          <span data-tr="Altın &amp; Gümüş 2027 · 5.000 Senaryo Yayında" data-en="Gold &amp; Silver 2027 · 5,000 Paths Live">Altın &amp; Gümüş 2027 · 5.000 Senaryo Yayında</span>
+        </span>
+        <h1 data-tr="Piyasalarda <span>gerçek veri</span> ve algoritmik test laboratuvarı."
+            data-en="Empirical <span>real-data</span> trading research &amp; strategy lab.">
+          Piyasalarda <span>gerçek veri</span> ve algoritmik test laboratuvarı.
+        </h1>
+        <p class="lead"
+           data-tr="MMFI (Multi Money Flow Index); BIST 100, S&amp;P 500, Altın, Gümüş, BTC ve döviz piyasalarında haftalık likidite akışını ve klasik stratejileri komisyon, kayma ve rastgele giriş kıyaslamasıyla test eder. İşe yaramayanları da şeffafça paylaşırız."
+           data-en="MMFI Research tests classic trading strategies and weekly US market liquidity flows across S&amp;P 500, Nasdaq, Gold, Silver, Bitcoin, and EUR/USD — with realistic commission, slippage, and random-entry benchmarks. We publish both what works and what fails.">
+          MMFI (Multi Money Flow Index); BIST 100, S&amp;P 500, Altın, Gümüş, BTC ve döviz piyasalarında haftalık likidite akışını ve klasik stratejileri komisyon, kayma ve rastgele giriş kıyaslamasıyla test eder. İşe yaramayanları da şeffafça paylaşırız.
+        </p>
         <div class="cta">
-          <a class="btn btn-lime" href="#stratejiler">Stratejileri gör</a>
-          <a class="btn btn-glass" href="#canli">Canlı gölge test</a>
+          <a class="btn btn-em" href="#stratejiler" data-tr="Araştırmaları İncele" data-en="Explore Research">Araştırmaları İncele</a>
+          <a class="btn btn-glass" href="#videolar" data-tr="Videoları İzle" data-en="Watch Videos">Videoları İzle</a>
+          <a class="btn btn-glass" href="https://www.youtube.com/@MMFIResearch" target="_blank" rel="noopener"
+             data-tr="English Channel (@MMFIResearch)" data-en="Türkçe Kanal (@MMFI)">English Channel (@MMFIResearch)</a>
         </div>
       </div>
-      <!--HERO_BAS-->
-      <div class="bigstats" aria-label="Canlı gölge test özeti">
+
+      <div class="bigstats" aria-label="Laboratuvar özeti">
         <div class="bs wide">
-          <div><small>Canlı gölge test · 9 sistem · 26.09.2026 tarihinden beri</small><b>1/9</b><em>sistem kârda · sanal, gerçek emir yok</em></div>
-          <div class="vs">Sanal işlem<strong>6.272</strong></div>
+          <div>
+            <small data-tr="Denenen strateji ve ayar" data-en="Tested strategies &amp; configs">Denenen strateji ve ayar</small>
+            <b data-tr="10.000+" data-en="10,000+">10.000+</b>
+            <em data-tr="çoğu Al-Tut'u geçemedi · işe yaramayanları da paylaşıyoruz" data-en="most failed buy-and-hold · we report failures transparently">çoğu Al-Tut'u geçemedi · işe yaramayanları da paylaşıyoruz</em>
+          </div>
+          <div class="vs">
+            <span data-tr="Kilitli dönem" data-en="Out-of-sample">Kilitli dönem</span>
+            <strong>2023→</strong>
+          </div>
         </div>
-        <div class="bs"><small>Kazanan işlem</small><b>%29,9</b><em>tüm gölge işlemleri</em></div>
-        <div class="bs"><small>Denenen strateji</small><b>10.000+</b><em>çoğu Al-Tut'u geçemedi</em></div>
+        <div class="bs">
+          <small data-tr="Canlı gölge sistem" data-en="Live shadow systems">Canlı gölge sistem</small>
+          <b>403</b>
+          <em data-tr="14.908 sanal işlem · gerçek emir yok" data-en="14,908 paper trades · zero curve-fit">14.908 sanal işlem · gerçek emir yok</em>
+        </div>
+        <div class="bs">
+          <small data-tr="Küresel veri kapsamı" data-en="Global market coverage">Küresel veri kapsamı</small>
+          <b>5+</b>
+          <em data-tr="BIST 100 · S&amp;P 500 · Altın · Gümüş · BTC" data-en="S&amp;P 500 · Gold · Silver · BTC · EUR/USD">BIST 100 · S&amp;P 500 · Altın · Gümüş · BTC</em>
+        </div>
       </div>
-      <!--HERO_SON-->
     </div>
   </div>
 </header>
@@ -289,120 +310,266 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:80px 0 44px}
 <section class="sec" id="stratejiler">
   <div class="wrap">
     <div class="strats">
-      <article class="sc">
-        <div class="sc-h"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><span class="src">MPL-2.0 · Jamallo'nun göstergesinden türetildi</span></div>
-        <h3>Trend Sniper</h3>
-        <p class="desc">Haar dalgacığıyla yumuşatılmış trend çizgisi yavaş SuperTrend'i yukarı kesince girer; 12 aylık momentum ve 200 günlük ortalama filtresi uygular, trend bozulunca çıkar.</p>
-        <div class="tags"><span>BIST likit 100</span><span>En fazla 10 hisse</span><span>Günlük mum</span><span>Kilitli 2023→</span></div>
-        <!--TSNP_BAS--><p class="canli-satir"><b>Canlı gölge (10.10.2026 tarihinden beri):</b> −%2,5 · aynı 100 hissede Al-Tut −%18,4 · 0 kapanan, 3 açık işlem — sonuç için erken.</p><!--TSNP_SON-->
-        <div class="hl"><b>%46,3</b><span><strong>geçmiş test · yıllık</strong>al-tut %9,9</span></div>
-        <div class="mini">
-          <div><small>Sharpe</small><b>1,51</b><em>al-tut 0,48</em></div>
-          <div><small>Komisyon ×2</small><b class="pos">%44,5</b><em>yıllık</em></div>
-          <div><small>Al-tut önünde</small><b>11/16</b><em>yıl</em></div>
-        </div>
-        <div class="acts">
-          <a class="btn btn-ghost" href="https://youtu.be/-gqk3hQUA8I" target="_blank" rel="noopener">Videoyu izle</a>
-        </div>
-        <p class="disc">Geçmiş veriye dayalı simülasyondur; ayarlar kilitli dönem sonucu görüldükten sonra bir kez düzeltildi, rakam iyimser olabilir. Yatırım tavsiyesi değildir.</p>
-      </article>
-      <article class="sc">
-        <div class="sc-h"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l5 8 4-5 3 3 6-6M3 19h18"/></svg></span><span class="src">Fikir: BigBeluga · MMFI yazımı</span></div>
-        <h3>Onaylı Likidite Süpürmesi</h3>
-        <p class="desc">Önemli bir dibin altına fitil atıp üstünde kapanan mum, 3 mum içinde onaylanırsa girer; dip altı zarar durdur ve 3 ATR iz süren stopla çıkar.</p>
-        <div class="tags"><span>BIST likit 100</span><span>En fazla 10 hisse</span><span>Günlük mum</span><span>Kilitli 2023→</span></div>
-        <p class="canli-satir"><b>Canlı gölge:</b> bu strateji için henüz canlı gölge test kurulmadı.</p>
-        <div class="hl"><b>%28,0</b><span><strong>geçmiş test · yıllık</strong>al-tut %9,9</span></div>
-        <div class="mini">
-          <div><small>Sharpe</small><b>1,25</b><em>al-tut 0,48</em></div>
-          <div><small>En kötü düşüş</small><b class="neg">−%26</b><em>al-tut −%38</em></div>
-          <div><small>Sepet</small><b>≤10</b><em>hisse</em></div>
-        </div>
-        <div class="acts">
-          <a class="btn btn-ghost" href="https://youtu.be/pjCTvEc3U8M" target="_blank" rel="noopener">Videoyu izle</a>
-        </div>
-        <p class="disc">Geçmiş veriye dayalı simülasyondur; ayarlar kilitli dönem sonucu görüldükten sonra bir kez düzeltildi, rakam iyimser olabilir. Yatırım tavsiyesi değildir.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section class="sec" id="canli">
-  <div class="wrap">
-    <div class="head">
-      <span class="chip">Canlı gölge test</span>
-      <h2>Geçmiş test bir şey, canlı sonuç başka.</h2>
-      <p>Sistemlerimizi gerçek emir açmadan, her işlemi 100 TL / 100 $ sayan sanal defterlerde izliyoruz. Kârda olanı da zararda olanı da gösteriyoruz.</p>
+      <!-- Kart 1: Altın & Gümüş 2027 -->
+      <article class="sc">
+        <div class="sc-h">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 14l5-6 4 3 7-7"/><path d="M16 4h4v4"/></svg></span>
+          <span class="src" data-tr="22 Yıllık Gerçek Veri · 5.000 Senaryo" data-en="22 Years of Real Data · 5,000 Paths">22 Yıllık Gerçek Veri · 5.000 Senaryo</span>
+        </div>
+        <h3 data-tr="Altın &amp; Gümüş 2027 + Reel Faiz Testi" data-en="Gold &amp; Silver 2027 + Real-Rate Test">Altın &amp; Gümüş 2027 + Reel Faiz Testi</h3>
+        <p class="desc"
+           data-tr="Altının ve gümüşün 2002'den bugüne günlük getirileriyle 5.000 olasılık yolu çizildi; Fed'in 2027 projeksiyonu ve 'reel faiz artınca altın düşer' kuralı 437 gerçek işlemle sınandı."
+           data-en="5,000 simulated 2027 price paths bootstrapped from 22 years of daily Gold &amp; Silver data, paired with a 437-trade empirical test of Fed real-rate timing rules.">
+          Altının ve gümüşün 2002'den bugüne günlük getirileriyle 5.000 olasılık yolu çizildi; Fed'in 2027 projeksiyonu ve 'reel faiz artınca altın düşer' kuralı 437 gerçek işlemle sınandı.
+        </p>
+        <div class="tags">
+          <span class="gold" data-tr="Altın &amp; Gümüş" data-en="Gold &amp; Silver">Altın &amp; Gümüş</span>
+          <span data-tr="5.000 Senaryo" data-en="5,000 Simulations">5.000 Senaryo</span>
+          <span data-tr="Fed 2027 Projeksiyonu" data-en="Fed 2027 Path">Fed 2027 Projeksiyonu</span>
+        </div>
+        <div class="hl">
+          <b data-tr="$4.256" data-en="$4,256">$4.256</b>
+          <span>
+            <strong data-tr="Altın 2027 Ortanca (%90: $3.172 – $5.662)" data-en="Gold 2027 Median (90%: $3,172 – $5,662)">Altın 2027 Ortanca (%90: $3.172 – $5.662)</strong>
+            <span data-tr="Gümüş ortanca $48,1 (%90: $27,6 – $83,2)" data-en="Silver median $48.1 (90%: $27.6 – $83.2)">Gümüş ortanca $48,1 (%90: $27,6 – $83,2)</span>
+          </span>
+        </div>
+        <div class="mini">
+          <div><small data-tr="Altın Zirve Düşüşü" data-en="Gold Drawdown">Altın Zirve Düşüşü</small><b class="neg" data-tr="−%29,6" data-en="−29.6%">−%29,6</b><em data-tr="zirve $5.318" data-en="peak $5,318">zirve $5.318</em></div>
+          <div><small data-tr="Gümüş Oynaklık" data-en="Silver Volatility">Gümüş Oynaklık</small><b data-tr="%34" data-en="34%">%34</b><em data-tr="zirveden −%62,4" data-en="−62.4% off peak">zirveden −%62,4</em></div>
+          <div><small data-tr="Reel Faiz Kuralı" data-en="Real-Rate Rule">Reel Faiz Kuralı</small><b data-tr="%49" data-en="49%">%49</b><em data-tr="rastgele %53,7" data-en="random 53.7%">rastgele %53,7</em></div>
+        </div>
+        <div class="acts">
+          <a class="btn btn-ghost" data-tr-href="https://youtu.be/dWc7KcCTh8A" data-en-href="https://youtu.be/y2NAJYX_fT8" href="https://youtu.be/dWc7KcCTh8A" target="_blank" rel="noopener"
+             data-tr="Tam Analizi İzle (TR)" data-en="Watch Full Analysis (EN)">Tam Analizi İzle (TR)</a>
+        </div>
+        <p class="disc" data-tr="Olasılık aralığıdır, fiyat tahmini veya yatırım tavsiyesi değildir." data-en="Probability range based on historical returns; not a price forecast or financial advice.">Olasılık aralığıdır, fiyat tahmini veya yatırım tavsiyesi değildir.</p>
+      </article>
+
+      <!-- Kart 2: Haftalık Likidite Akışı -->
+      <article class="sc">
+        <div class="sc-h">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3m3 3-3 3"/><path d="M20 17H9l3 3m-3-3 3-3"/></svg></span>
+          <span class="src" data-tr="Haftalık Yön Analizi · Tutar Yok" data-en="Weekly US Rotation · Creation/Redemption">Haftalık Yön Analizi · Tutar Yok</span>
+        </div>
+        <h3 data-tr="Bu Hafta Likidite Nereye Gitti?" data-en="Where Did Liquidity Flow This Week?">Bu Hafta Likidite Nereye Gitti?</h3>
+        <p class="desc"
+           data-tr="Türkçe kanalda Türkiye piyasaları, İngilizce kanalda ABD ihraççı yaratım/itfa verileri üzerinden haftalık net likidite yönü: kategori bazlı giriş/çıkış çubukları, Sankey rotası ve 22 günlük piyasa grafikleri."
+           data-en="Weekly directional liquidity tracking built directly from US issuer creation/redemption data on @MMFIResearch: category net inflow/outflow bars, Sankey rotation map, and 22-day US sector price charts.">
+          Türkçe kanalda Türkiye piyasaları, İngilizce kanalda ABD ihraççı yaratım/itfa verileri üzerinden haftalık net likidite yönü: kategori bazlı giriş/çıkış çubukları, Sankey rotası ve 22 günlük piyasa grafikleri.
+        </p>
+        <div class="tags">
+          <span class="em" data-tr="Sankey Likidite Haritası" data-en="Sankey Liquidity Map">Sankey Likidite Haritası</span>
+          <span data-tr="Kategori Net Akışı" data-en="Category Net Flow">Kategori Net Akışı</span>
+          <span data-tr="22G Fiyat Grafiği" data-en="22D Sector Prices">22G Fiyat Grafiği</span>
+        </div>
+        <div class="hl">
+          <b>SANKEY</b>
+          <span>
+            <strong data-tr="Yalnız yön ve sektör rotasyonu" data-en="Pure US sector &amp; market rotation">Yalnız yön ve sektör rotasyonu</strong>
+            <span data-tr="TR piyasaları · EN ABD verisi ayrı hesaplanır" data-en="Dedicated US issuer pipeline (separate from TR)">TR piyasaları · EN ABD verisi ayrı hesaplanır</span>
+          </span>
+        </div>
+        <div class="mini">
+          <div><small data-tr="TR Güncel Giriş" data-en="US Top Inflow">TR Güncel Giriş</small><b class="pos" data-tr="Kısa Vade" data-en="US Tech">Kısa Vade</b><em data-tr="15 sektör tarandı" data-en="US Bonds next">15 sektör tarandı</em></div>
+          <div><small data-tr="TR Güncel Çıkış" data-en="US Top Outflow">TR Güncel Çıkış</small><b class="neg" data-tr="Döviz Piy." data-en="US Equities">Döviz Piy.</b><em data-tr="net çıkış yönü" data-en="consumer &amp; ind.">net çıkış yönü</em></div>
+          <div><small data-tr="Görsel Yapı" data-en="Chart Format">Görsel Yapı</small><b data-tr="3 Grafik" data-en="3 Charts">3 Grafik</b><em data-tr="Çubuk · Sankey · Fiyat" data-en="Bars · Sankey · Series">Çubuk · Sankey · Fiyat</em></div>
+        </div>
+        <div class="acts">
+          <a class="btn btn-ghost" data-tr-href="https://youtu.be/LTuadu3cpeE" data-en-href="https://youtu.be/2Sn5EJ5JZf4" href="https://youtu.be/LTuadu3cpeE" target="_blank" rel="noopener"
+             data-tr="Son Likidite Short'u" data-en="Watch US Liquidity Short">Son Likidite Short'u</a>
+        </div>
+        <p class="disc" data-tr="Yalnız yön bazlı gerçek piyasa verisi sunulur; yatırım tavsiyesi değildir." data-en="Directional liquidity flow data only; educational and research use only.">Yalnız yön bazlı gerçek piyasa verisi sunulur; yatırım tavsiyesi değildir.</p>
+      </article>
+
+      <!-- Kart 3: Trend Sniper (golge_ozet.py işaretleri korunur) -->
+      <article class="sc">
+        <div class="sc-h">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+          <span class="src" data-tr="MPL-2.0 · Jamallo'nun göstergesinden" data-en="Systematic Trend Filter · BIST 100">MPL-2.0 · Jamallo'nun göstergesinden</span>
+        </div>
+        <h3>Trend Sniper</h3>
+        <p class="desc"
+           data-tr="Haar dalgacığıyla yumuşatılmış trend çizgisi yavaş SuperTrend'i yukarı kesince girer; 12 aylık momentum ve 200 günlük ortalama filtresi uygular, trend bozulunca çıkar."
+           data-en="Combines wavelet-smoothed trend detection with slow SuperTrend, 12-month momentum, and 200-day moving average filtering, tracked live in paper shadow mode.">
+          Haar dalgacığıyla yumuşatılmış trend çizgisi yavaş SuperTrend'i yukarı kesince girer; 12 aylık momentum ve 200 günlük ortalama filtresi uygular, trend bozulunca çıkar.
+        </p>
+        <div class="tags">
+          <span data-tr="BIST 100 Likit" data-en="100-Stock Universe">BIST 100 Likit</span>
+          <span data-tr="Günlük Mum" data-en="Daily Bars">Günlük Mum</span>
+          <span data-tr="Kilitli 2023→" data-en="Locked 2023→">Kilitli 2023→</span>
+        </div>
+        <!--TSNP_BAS--><p class="canli-satir"><b>Canlı gölge (10.10.2026 tarihinden beri):</b> −%4,0 · aynı 100 hissede Al-Tut −%22,9 · 4 kapanan, 2 açık işlem — sonuç için erken.</p><!--TSNP_SON-->
+        <div class="hl">
+          <b data-tr="%46,3" data-en="46.3%">%46,3</b>
+          <span>
+            <strong data-tr="geçmiş test · yıllık getiri" data-en="annualized backtest return">geçmiş test · yıllık getiri</strong>
+            <span data-tr="aynı dönem al-tut %9,9" data-en="buy &amp; hold benchmark 9.9%">aynı dönem al-tut %9,9</span>
+          </span>
+        </div>
+        <div class="mini">
+          <div><small>Sharpe</small><b data-tr="1,51" data-en="1.51">1,51</b><em data-tr="al-tut 0,48" data-en="buy &amp; hold 0.48">al-tut 0,48</em></div>
+          <div><small data-tr="Komisyon ×2" data-en="2x Fees">Komisyon ×2</small><b class="pos" data-tr="%44,5" data-en="44.5%">%44,5</b><em data-tr="yıllık" data-en="annualized">yıllık</em></div>
+          <div><small data-tr="Al-tut önünde" data-en="Beat B&amp;H">Al-tut önünde</small><b>11/16</b><em data-tr="yıl" data-en="years">yıl</em></div>
+        </div>
+        <div class="acts">
+          <a class="btn btn-ghost" href="https://youtu.be/-gqk3hQUA8I" target="_blank" rel="noopener"
+             data-tr="Strateji Videosu" data-en="Watch Strategy Video">Strateji Videosu</a>
+        </div>
+        <p class="disc" data-tr="Geçmiş veriye dayalı simülasyondur; yatırım tavsiyesi değildir." data-en="Historical simulation with commission &amp; shadow tracking; not investment advice.">Geçmiş veriye dayalı simülasyondur; yatırım tavsiyesi değildir.</p>
+      </article>
+
+      <!-- Kart 4: Kitaptan Stratejiye / Strategy Backtests -->
+      <article class="sc">
+        <div class="sc-h">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="src" data-tr="5 Piyasa · Rastgele Girişe Karşı Test" data-en="5 Markets · vs Random Entries">5 Piyasa · Rastgele Girişe Karşı Test</span>
+        </div>
+        <h3 data-tr="Kitaptan Stratejiye: Efsane Yöntemler" data-en="Classic Book Strategies: Empirical Backtests">Kitaptan Stratejiye: Efsane Yöntemler</h3>
+        <p class="desc"
+           data-tr="Trader Vic 2B Dip Dönüşü, Tom DeMark TD 13, Trader Dale Bakir POC ve Bulkowski Üçlü Dip kuralları kodlandı; BIST 100, S&amp;P 500, Altın, Forex ve BTC'de rastgele girişe karşı ölçüldü."
+           data-en="Trader Vic 2B Reversal, Tom DeMark TD 13, Trader Dale Virgin POC, and Bulkowski Triple Bottom coded verbatim and tested against random entries across Gold, Stocks, Forex, and Crypto.">
+          Trader Vic 2B Dip Dönüşü, Tom DeMark TD 13, Trader Dale Bakir POC ve Bulkowski Üçlü Dip kuralları kodlandı; BIST 100, S&amp;P 500, Altın, Forex ve BTC'de rastgele girişe karşı ölçüldü.
+        </p>
+        <div class="tags">
+          <span>Trader Vic 2B</span>
+          <span>Tom DeMark TD 13</span>
+          <span data-tr="Bakir POC · 10/10" data-en="Virgin POC · 10/10">Bakir POC · 10/10</span>
+          <span data-tr="Üçlü Dip" data-en="Triple Bottom">Üçlü Dip</span>
+        </div>
+        <div class="hl">
+          <b>10 / 10</b>
+          <span>
+            <strong data-tr="Bakir POC · BIST 100 4s (313 işlem)" data-en="Virgin POC · Equities 4H (313 trades)">Bakir POC · BIST 100 4s (313 işlem)</strong>
+            <span data-tr="Kripto 4s −%55,5 (rejim kırılması kanıtı)" data-en="Crypto 4H −55.5% (honest regime breakdown)">Kripto 4s −%55,5 (rejim kırılması kanıtı)</span>
+          </span>
+        </div>
+        <div class="mini">
+          <div><small>Trader Vic 2B</small><b class="pos">7 / 10</b><em data-tr="669 işlem · ort. +%8,1" data-en="669 trades · +8.1%">669 işlem · ort. +%8,1</em></div>
+          <div><small>DeMark TD 13</small><b class="pos">7 / 10</b><em data-tr="107 işlem · +%5,4 fazla" data-en="107 trades · +5.4% alpha">107 işlem · +%5,4 fazla</em></div>
+          <div><small data-tr="Üçlü Dip" data-en="Triple Bottom">Üçlü Dip</small><b class="pos" data-tr="Altın Geçti" data-en="Gold Passed">Altın Geçti</b><em data-tr="Kriptoda çöktü" data-en="Crashed in crypto">Kriptoda çöktü</em></div>
+        </div>
+        <div class="acts">
+          <a class="btn btn-ghost" data-tr-href="https://youtu.be/jZ671f1wTUg" data-en-href="https://youtu.be/Pxtmx8d_VnA" href="https://youtu.be/jZ671f1wTUg" target="_blank" rel="noopener"
+             data-tr="Seriyi İzle (TR)" data-en="Watch Backtests (EN)">Seriyi İzle (TR)</a>
+        </div>
+        <p class="disc" data-tr="Komisyon dahil tarafsız ölçüm; başarısız piyasalar da açıklanır." data-en="Fees &amp; slippage included; failing markets reported openly.">Komisyon dahil tarafsız ölçüm; başarısız piyasalar da açıklanır.</p>
+      </article>
+
     </div>
-    <!--CANLI_BAS-->
-    <div class="gozet">
-      <div><small>Kârda olan sistem</small><b>1 / 9</b><em>gerçekleşen + açık</em></div>
-      <div><small>Sanal işlem</small><b>6.272</b><em>370 tanesi hâlâ açık</em></div>
-      <div><small>Kazanan işlem oranı</small><b>%29,9</b><em>tüm sistemler</em></div>
-    </div>
-    <div class="gkap"><table class="gtab">
-      <thead><tr><th>Sistem</th><th>Piyasa · vade</th><th>Gün</th><th>Kapanan</th><th>Açık</th><th>Kazanan</th><th>Sonuç (birim)</th></tr></thead>
-      <tbody>
-        <tr><td>Grid</td><td>Kripto · kısa vade</td><td class="s">—</td><td class="s">1.727</td><td class="s">9</td><td class="s">%68,2</td><td class="s pos">+1.869</td></tr>
-        <tr><td>BIST CRT haftalık → 2s/4s</td><td>BIST · kısa vade</td><td class="s">3</td><td class="s">0</td><td class="s">1</td><td class="s">—</td><td class="s neg">−1</td></tr>
-        <tr><td>OB / Breaker / CE+AMC / Trend Sniper günlük</td><td>BIST · uzun vade</td><td class="s">13</td><td class="s">0</td><td class="s">5</td><td class="s">—</td><td class="s neg">−27</td></tr>
-        <tr><td>Kripto CRT haftalık/günlük</td><td>Kripto · kısa vade</td><td class="s">10</td><td class="s">21</td><td class="s">3</td><td class="s">%23,8</td><td class="s neg">−61</td></tr>
-        <tr><td>Öğrenen Ajan radar kuralı günlük</td><td>BIST · uzun vade</td><td class="s">6</td><td class="s">0</td><td class="s">10</td><td class="s">—</td><td class="s neg">−85</td></tr>
-        <tr><td>Pine göstergeleri günlük</td><td>BIST · uzun vade</td><td class="s">11</td><td class="s">17</td><td class="s">15</td><td class="s">%0,0</td><td class="s neg">−158</td></tr>
-        <tr><td>Yapay zekâ — belirsiz <span style="color:var(--mu);font-weight:400">(bilgi amaçlı)</span></td><td>BIST, Forex, Kripto · uzun vade</td><td class="s">14</td><td class="s">8</td><td class="s">31</td><td class="s">%0,0</td><td class="s neg">−161</td></tr>
-        <tr><td>TOTT 4 saatlik kapı</td><td>BIST · uzun vade</td><td class="s">17</td><td class="s">47</td><td class="s">6</td><td class="s">%8,5</td><td class="s neg">−227</td></tr>
-        <tr><td>BIST Scanner stratejileri kripto günlük</td><td>Kripto · uzun vade</td><td class="s">7</td><td class="s">24</td><td class="s">62</td><td class="s">%8,3</td><td class="s neg">−437</td></tr>
-        <tr><td>FÜZYON</td><td>Kripto · kısa vade</td><td class="s">29</td><td class="s">3.664</td><td class="s">2</td><td class="s">%14,3</td><td class="s neg">−568</td></tr>
-        <tr class="top"><td>Toplam</td><td></td><td class="s">29</td><td class="s">6.272</td><td class="s">370</td><td class="s">%29,9</td><td class="s neg">−3.084</td></tr>
-      </tbody>
-    </table></div>
-    <p class="gnot">Son güncelleme 25.10.2026. Her işlem 100 TL ya da 100 $ sayılır; “sonuç” bu birimlerle toplam kâr/zarardır (ör. +100 = bir işlem tutarı kadar kâr). Sanal defter, gerçek emir yok; komisyon dahil. Haftada bir elle güncellenir. Yatırım tavsiyesi değildir.</p>
-    <!--CANLI_SON-->
   </div>
 </section>
 
 <section class="sec" id="videolar">
   <div class="wrap">
     <div class="head">
-      <span class="chip">YouTube</span>
-      <h2>Her testin hikâyesi videoda.</h2>
-      <p>Neyi, nasıl test ettik ve ne çıktı; işe yaramayanlar dahil.</p>
+      <span class="chip">YouTube · TR &amp; EN</span>
+      <h2 data-tr="Her testin ve verinin kanıtı videoda." data-en="Every backtest &amp; flow dataset on YouTube.">Her testin ve verinin kanıtı videoda.</h2>
+      <p data-tr="Türkçe (@mmfimultimoneyflowindex) ve İngilizce (@MMFIResearch) kanallarında yayınlanan güncel araştırmalar."
+         data-en="Latest empirical studies published on @MMFIResearch and our Turkish research channel.">
+        Türkçe (@mmfimultimoneyflowindex) ve İngilizce (@MMFIResearch) kanallarında yayınlanan güncel araştırmalar.
+      </p>
     </div>
-    <div class="vg">
-      <a class="vc" href="https://youtu.be/-gqk3hQUA8I" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/-gqk3hQUA8I/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Strateji Röntgeni</small><h4>Trend Sniper: Borsa İstanbul'da geçmiş test sonuçları</h4></div></a>
-      <a class="vc" href="https://youtu.be/pjCTvEc3U8M" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/pjCTvEc3U8M/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Strateji Röntgeni</small><h4>Onaylı Likidite Süpürmesi: geçmiş testte ne çıktı?</h4></div></a>
-      <a class="vc" href="https://youtu.be/sqWVU-MiKxg" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/sqWVU-MiKxg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Haftalık Para Akışı</small><h4>Para Bu Hafta Nereye Aktı? Fon Akışı (5–9 Ekim)</h4></div></a>
-      <a class="vc" href="https://youtu.be/KJkAEVnGVuA" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/KJkAEVnGVuA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Laboratuvar Günlüğü</small><h4>10.000 stratejiyi test ettik: çoğu neden elendi?</h4></div></a>
-      <a class="vc" href="https://youtu.be/Myjnzj-PvM8" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/Myjnzj-PvM8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Yapay Zekâ</small><h4>Yapay Zekâ ile Algoritmik İşlem: Borsada YZ Gerçekte Ne Yapıyor?</h4></div></a>
+
+    <!-- TR VİDEOLAR -->
+    <div class="vg" data-lang-block="tr">
+      <a class="vc" href="https://youtu.be/jZ671f1wTUg" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/jZ671f1wTUg/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Kitaptan Stratejiye · 12:07</small><h4>1987 Efsanesi 2B Dip Dönüşü 5 Piyasada Test Edildi (Trader Vic)</h4></div></a>
+      <a class="vc" href="https://youtu.be/W0zmyLIjjmY" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/W0zmyLIjjmY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Kitaptan Stratejiye · 10:25</small><h4>Wall Street'in TD 13 Sayımı 5 Piyasada Test Edildi (Tom DeMark)</h4></div></a>
+      <a class="vc" href="https://youtu.be/GfZY5qeOcL0" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/GfZY5qeOcL0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Altın &amp; Gümüş</small><h4>Altın ve Gümüş Gerçekleri: Zirveden %60 Düşüş, Likidite ve Alım Şartı</h4></div></a>
+      <a class="vc" href="https://youtu.be/Q7nr8SR4ybU" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/Q7nr8SR4ybU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Laboratuvar Günlüğü</small><h4>10 Yıl Her Ay 100 $: Düzenli Alım mı, Al-Sat mı Kazandırdı?</h4></div></a>
+      <a class="vc" href="https://youtu.be/mP_grSEkwSM" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/mP_grSEkwSM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Algo Trader Rehberi</small><h4>Backtestlerin %99'u Canlı Piyasada Neden Batar? (Kevin Davey &amp; Ernest Chan)</h4></div></a>
     </div>
-    <div class="pls">
-      <a class="pl" href="https://www.youtube.com/playlist?list=PLKcOhXf74hKs" target="_blank" rel="noopener"><b>Strateji Röntgeni</b><span>Tek strateji, uçtan uca test →</span></a>
-      <a class="pl" href="https://www.youtube.com/playlist?list=PLI9yYgPHg7fo" target="_blank" rel="noopener"><b>Laboratuvar Günlüğü</b><span>Toplu testler ve bulgular →</span></a>
-      <a class="pl" href="https://www.youtube.com/playlist?list=PLBpKzVwiDXfA" target="_blank" rel="noopener"><b>Haftalık Para Akışı</b><span>Fon ve sektör akışları →</span></a>
-      <a class="pl" href="https://www.youtube.com/playlist?list=PLdesqTJzSyg8" target="_blank" rel="noopener"><b>Yapay Zekâ</b><span>YZ ve algoritmik işlem →</span></a>
+
+    <!-- EN VİDEOLAR -->
+    <div class="vg" data-lang-block="en">
+      <a class="vc" href="https://youtu.be/y2NAJYX_fT8" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/y2NAJYX_fT8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Gold &amp; Silver Research</small><h4>Gold Price 2027: 5,000 Real-Data Simulations on 22 Years</h4></div></a>
+      <a class="vc" href="https://youtu.be/Pxtmx8d_VnA" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/Pxtmx8d_VnA/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Strategy Backtests · 9:45</small><h4>Triple Bottom Pattern Backtest: Works on Gold, Fails on Crypto (Bulkowski)</h4></div></a>
+      <a class="vc" href="https://youtu.be/eYTVTXaTWwI" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/eYTVTXaTWwI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Strategy Backtests · 8:17</small><h4>Volume Profile Virgin POC Backtest: 10/10 Beat Random Entries</h4></div></a>
+      <a class="vc" href="https://youtu.be/dP13YBWxunE" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/dP13YBWxunE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Strategy Backtests</small><h4>Why 99% of Trading Algorithms Fail Live (The Brutal Math of Backtesting)</h4></div></a>
+      <a class="vc" href="https://youtu.be/pwAD2C3LKOU" target="_blank" rel="noopener"><div class="vt"><img src="https://i.ytimg.com/vi/pwAD2C3LKOU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="pb"><i></i></span></div><div class="vb"><small>Gold &amp; Silver Research</small><h4>Silver Down 60% From Peak: What 20 Years of Real Data Show Next</h4></div></a>
     </div>
-    <div class="center"><a class="btn btn-dark" href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">@mmfimultimoneyflowindex kanalına git</a></div>
+
+    <!-- TR OYNATMA LİSTELERİ -->
+    <div class="pls" data-lang-block="tr">
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLQrg6eMYgdA4" target="_blank" rel="noopener"><b>Kitaptan Stratejiye</b><span>Trader Vic, DeMark, Bulkowski testleri →</span></a>
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLBpKzVwiDXfA" target="_blank" rel="noopener"><b>Haftalık Likidite Akışı</b><span>Piyasa &amp; sektör likidite rotasyonu →</span></a>
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLKcOhXf74hKs" target="_blank" rel="noopener"><b>Strateji Röntgeni</b><span>Uçtan uca strateji incelemeleri →</span></a>
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLfKglPHF5VcE" target="_blank" rel="noopener"><b>Borsa Kavramları</b><span>60 saniyede kantitatif kavramlar →</span></a>
+    </div>
+
+    <!-- EN PLAYLISTS -->
+    <div class="pls" data-lang-block="en">
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLfYS8zOK7GZ0" target="_blank" rel="noopener"><b>Strategy Backtests</b><span>Multi-market empirical testing →</span></a>
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLeNBerMyXvbQ" target="_blank" rel="noopener"><b>Gold &amp; Silver Research</b><span>5,000-path cones &amp; historical cycles →</span></a>
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLK1GUYA9iStI" target="_blank" rel="noopener"><b>US Liquidity Flow</b><span>US sector creation/redemption tracking →</span></a>
+      <a class="pl" href="https://www.youtube.com/playlist?list=PLXSOLzNzw8Fw" target="_blank" rel="noopener"><b>Algo Trading Lessons</b><span>Execution, risk &amp; walk-forward proof →</span></a>
+    </div>
+
+    <div class="center">
+      <a class="btn btn-dark" href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">🇹🇷 @mmfimultimoneyflowindex</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@MMFIResearch" target="_blank" rel="noopener">🇺🇸 @MMFIResearch</a>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="yontem">
+<section class="sec" id="hakkimizda">
   <div class="wrap">
     <div class="head">
-      <span class="chip">Yöntem</span>
-      <h2>Nasıl test ediyoruz?</h2>
-      <p>Kurulum dönemi, kilitli dönem, komisyon — ve en sonunda canlı gölge test.</p>
+      <span class="chip" data-tr="Hakkımızda &amp; Vizyonumuz" data-en="About &amp; Mission">Hakkımızda &amp; Vizyonumuz</span>
+      <h2 data-tr="Sübjektif tahmin değil, ölçülebilir piyasa verisi." data-en="Empirical market structure, not opinions.">Sübjektif tahmin değil, ölçülebilir piyasa verisi.</h2>
+      <p data-tr="MMFI, finansal piyasalarda fiyat hareketlerini, likidite akışlarını ve algoritmik kuralları bilimsel yöntemle test eden bağımsız bir araştırma projesidir."
+         data-en="MMFI is an independent quantitative research project studying liquidity flows, market cycles, and rule-based systems with verifiable historical data.">
+        MMFI, finansal piyasalarda fiyat hareketlerini, likidite akışlarını ve algoritmik kuralları bilimsel yöntemle test eden bağımsız bir araştırma projesidir.
+      </p>
+    </div>
+
+    <div class="hakkimizda-metin">
+      <div class="hm-kutu">
+        <h3 data-tr="Neyi İnceliyoruz?" data-en="What We Research">Neyi İnceliyoruz?</h3>
+        <p data-tr="Borsa İstanbul (BIST 100), S&amp;P 500, Altın, Gümüş, BTC ve döviz paritelerinde gerçek piyasa verilerini işliyoruz. Klasik kitaplardaki formasyonları ve popüler göstergeleri tek tek kodlayıp rastgele alımlara ve al-tut getirilerine karşı kıyaslıyoruz."
+           data-en="We process real market datasets across S&amp;P 500, Nasdaq, Gold, Silver, Bitcoin, EUR/USD, and BIST 100. Classic trading book setups and popular indicators are coded verbatim and benchmarked against random entries and buy-and-hold.">
+          Borsa İstanbul (BIST 100), S&amp;P 500, Altın, Gümüş, BTC ve döviz paritelerinde gerçek piyasa verilerini işliyoruz. Klasik kitaplardaki formasyonları ve popüler göstergeleri tek tek kodlayıp rastgele alımlara ve al-tut getirilerine karşı kıyaslıyoruz.
+        </p>
+      </div>
+      <div class="hm-kutu">
+        <h3 data-tr="Temel İlkemiz" data-en="Core Principle">Temel İlkemiz</h3>
+        <p data-tr="Yatırım tavsiyesi vermeyiz, sinyal satmayız, 'asla kaybetmeyen strateji' gibi hayaller vadetmeyiz. Bir kural bir piyasada çalışıp diğerinde çöktüğünde (örneğin kripto rejim kırılmaları) bunu tüm şeffaflığıyla açıklarız."
+           data-en="We do not give investment advice, sell trading signals, or promise guaranteed strategies. Whenever a setup passes on equities or gold yet fails on crypto, we publish the full failure alongside the wins.">
+          Yatırım tavsiyesi vermeyiz, sinyal satmayız, 'asla kaybetmeyen strateji' gibi hayaller vadetmeyiz. Bir kural bir piyasada çalışıp diğerinde çöktüğünde (örneğin kripto rejim kırılmaları) bunu tüm şeffaflığıyla açıklarız.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="yontem" style="background:#fff">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip" data-tr="Yöntem" data-en="Methodology">Yöntem</span>
+      <h2 data-tr="Nasıl test ediyoruz?" data-en="How every strategy is tested.">Nasıl test ediyoruz?</h2>
+      <p data-tr="Kurulum dönemi, kilitli dış örneklem, komisyon/kayma ve canlı gölge takip."
+         data-en="In-sample design, locked out-of-sample testing, fees/slippage, and forward shadow tracking.">
+        Kurulum dönemi, kilitli dış örneklem, komisyon/kayma ve canlı gölge takip.
+      </p>
     </div>
     <div class="mg">
-      <div class="mc"><span class="n">01</span><h3>Kurulum dönemi</h3><p>Kurallar ve ayarlar 2011-06 → 2022 verisinde seçilir. Bu dönem yalnız tasarım içindir.</p></div>
-      <div class="mc"><span class="n">02</span><h3>Kilitli dönem</h3><p>2023'ten sonrası kilitlenir, ayarlar değişmez. Rakamlar buradan gelir; kıyas eşit ağırlıklı al-tut.</p></div>
-      <div class="mc"><span class="n">03</span><h3>Komisyon dahil</h3><p>Her işleme tek yön %0,09 komisyon yansıtılır; komisyon iki katıyla da yeniden ölçülür.</p></div>
-      <div class="mc"><span class="n">04</span><h3>Ertesi açılış</h3><p>Sinyal günlük mum kapanınca oluşur, işlem ertesi günün açılışında yapılır. Geleceği görmek yok.</p></div>
+      <div class="mc"><span class="n">01</span><h3 data-tr="Kurulum dönemi" data-en="Design Window">Kurulum dönemi</h3><p data-tr="Kurallar ve ayarlar 2011-06 → 2022 verisinde seçilir; sonra dondurulur." data-en="Rules and parameters are selected on historical training bars and frozen.">Kurallar ve ayarlar 2011-06 → 2022 verisinde seçilir; sonra dondurulur.</p></div>
+      <div class="mc"><span class="n">02</span><h3 data-tr="Kilitli dış veri" data-en="Locked Out-of-Sample">Kilitli dış veri</h3><p data-tr="2023'ten sonrası kilitlidir; sonuçlar modelin hiç görmediği veride ölçülür." data-en="Performance is evaluated strictly on unseen forward test segments (2023→).">2023'ten sonrası kilitlidir; sonuçlar modelin hiç görmediği veride ölçülür.</p></div>
+      <div class="mc"><span class="n">03</span><h3 data-tr="Komisyon &amp; rastgele" data-en="Fees &amp; Random Benchmark">Komisyon &amp; rastgele</h3><p data-tr="Her işleme komisyon + 2× stres testi uygulanır, aynı süreli rastgele alımla kıyaslanır." data-en="Commissions, slippage, and equal-duration random entry baselines are mandatory.">Her işleme komisyon + 2× stres testi uygulanır, aynı süreli rastgele alımla kıyaslanır.</p></div>
+      <div class="mc"><span class="n">04</span><h3 data-tr="Ertesi açılış" data-en="Next-Bar Execution">Ertesi açılış</h3><p data-tr="Sinyal mum kapanınca oluşur, işlem sonraki açılışta yapılır; geleceği görme hatası sıfırdır." data-en="Signals trigger on bar close and execute at next open — zero look-ahead bias.">Sinyal mum kapanınca oluşur, işlem sonraki açılışta yapılır; geleceği görme hatası sıfırdır.</p></div>
     </div>
     <div class="band" aria-hidden="true">
-      <div class="a">Kurulum 2011-06 → 2022<small>Strateji burada tasarlanır</small></div>
-      <div class="b">Kilitli 2023→<small>Sonuç burada ölçülür</small></div>
+      <div class="a" data-tr="Kurulum 2011-06 → 2022 · Tasarım ve parametre dondurma" data-en="Training Period · Parameter selection &amp; lock">Kurulum 2011-06 → 2022 · Tasarım ve parametre dondurma</div>
+      <div class="b" data-tr="Kilitli Test 2023→ + Canlı Gölge (403 sistem)" data-en="Locked OOS 2023→ + Live Shadow (403 systems)">Kilitli Test 2023→ + Canlı Gölge (403 sistem)</div>
     </div>
-    <p class="durust"><b>Dürüstlük notu:</b> Bugüne kadar 10.000'den fazla strateji ve ayar denedik; çoğu Al-Tut'u geçemedi. Bu sayfadaki geçmiş test rakamları o denemeler arasından öne çıkanlar — bu seçim, sonucu olduğundan iyi gösterebilir. Bu yüzden asıl ölçü olarak <a href="#canli">canlı gölge testi</a> izliyoruz.</p>
+    <p class="durust">
+      <b data-tr="Dürüstlük notu:" data-en="Transparency note:">Dürüstlük notu:</b>
+      <span data-tr="Bugüne kadar 10.000'den fazla strateji ve ayar denedik; büyük bölümü Al-Tut'u veya rastgele girişi geçemedi. Öne çıkan sonuçlar bile canlı piyasada farklılaşabilir; bu yüzden gerçek parayla kullanmadan önce her zaman kendi verinizde doğrulamanız gerekir."
+            data-en="Out of 10,000+ strategy variations evaluated, the vast majority failed to outperform buy-and-hold or random entries after fees. Historical backtests never guarantee live results.">
+        Bugüne kadar 10.000'den fazla strateji ve ayar denedik; büyük bölümü Al-Tut'u veya rastgele girişi geçemedi. Öne çıkan sonuçlar bile canlı piyasada farklılaşabilir; bu yüzden gerçek parayla kullanmadan önce her zaman kendi verinizde doğrulamanız gerekir.
+      </span>
+    </p>
   </div>
 </section>
 
@@ -410,45 +577,63 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:80px 0 44px}
   <div class="wrap">
     <div class="katki">
       <div class="metin">
-        <span class="chip">Katkı</span>
-        <h2>Bu bir araştırma ve geliştirme projesi. Fikirlerinizi bekliyoruz.</h2>
-        <p>MMFI'de her strateji aynı sınavdan geçiyor: kurulum dönemi, kilitli dönem, komisyon dahil. Çalışmalar sürekli devam ediyor ve sizin katkılarınızla daha iyi hâle geliyor.</p>
+        <span class="chip" data-tr="Katkı" data-en="Contribute">Katkı</span>
+        <h2 data-tr="Test etmemizi istediğiniz strateji veya fikri paylaşın." data-en="Suggest a strategy or market study to test.">Test etmemizi istediğiniz strateji veya fikri paylaşın.</h2>
+        <p data-tr="MMFI'de her fikir aynı tarafsız sınamadan geçer: 5 piyasa, rastgele giriş kıyaslaması ve işlem maliyeti."
+           data-en="Every suggested indicator or book strategy goes through the same multi-market empirical test with fees and slippage included.">
+          MMFI'de her fikir aynı tarafsız sınamadan geçer: 5 piyasa, rastgele giriş kıyaslaması ve işlem maliyeti.
+        </p>
         <ul>
-          <li>Test etmemizi istediğiniz bir strateji ya da gösterge</li>
-          <li>Anlatımlarda gördüğünüz bir hata ya da iyileştirme</li>
-          <li>Kendi denemenizde farklı çıkan sonuçlar</li>
-          <li>Video konusu önerileri</li>
+          <li data-tr="Test etmemizi istediğiniz strateji veya gösterge" data-en="A trading strategy or indicator you want backtested">Test etmemizi istediğiniz strateji veya gösterge</li>
+          <li data-tr="Anlatımlarda gördüğünüz bir hata ya da iyileştirme" data-en="Corrections or methodology feedback">Anlatımlarda gördüğünüz bir hata ya da iyileştirme</li>
+          <li data-tr="Kendi verinizde farklı çıkan sonuçlar" data-en="Independent replication results">Kendi verinizde farklı çıkan sonuçlar</li>
         </ul>
       </div>
       <form class="kform" id="fikirForm" action="mailto:mmfi.iletisim@gmail.com" method="post" enctype="text/plain">
-        <label for="fAd">Adınız (isteğe bağlı)</label>
+        <label for="fAd" data-tr="Adınız (isteğe bağlı)" data-en="Your Name (optional)">Adınız (isteğe bağlı)</label>
         <input id="fAd" name="ad" autocomplete="name" maxlength="80">
-        <label for="fKonu">Konu</label>
+        <label for="fKonu" data-tr="Konu" data-en="Topic">Konu</label>
         <select id="fKonu" name="konu">
-          <option>Strateji önerisi</option><option>Hata / iyileştirme</option><option>Farklı test sonucu</option><option>Video konusu</option><option>Diğer</option>
+          <option value="Strateji önerisi" data-tr="Strateji önerisi" data-en="Strategy suggestion">Strateji önerisi</option>
+          <option value="Hata / iyileştirme" data-tr="Hata / iyileştirme" data-en="Feedback / correction">Hata / iyileştirme</option>
+          <option value="Farklı test sonucu" data-tr="Farklı test sonucu" data-en="Replication result">Farklı test sonucu</option>
+          <option value="Video konusu" data-tr="Video konusu" data-en="Video topic">Video konusu</option>
         </select>
-        <label for="fMesaj">Fikriniz</label>
-        <textarea id="fMesaj" name="mesaj" required maxlength="3000" placeholder="Fikrinizi, test etmemizi istediğiniz stratejiyi ya da bulduğunuz sonucu yazın…"></textarea>
-        <button type="submit">Fikrimi gönder</button>
-        <small>Gönder'e bastığınızda e-posta uygulamanız mesajınız hazır olarak açılır; göndermek size kalır. Bilgileriniz yalnız bu e-postada yer alır, sitede saklanmaz.</small>
+        <label for="fMesaj" data-tr="Fikriniz" data-en="Message">Fikriniz</label>
+        <textarea id="fMesaj" name="mesaj" required maxlength="3000" placeholder="Test edilmesini istediğiniz kuralı, piyasayı ya da geri bildiriminizi yazın…"></textarea>
+        <button type="submit" data-tr="Fikrimi gönder" data-en="Send Feedback">Fikrimi gönder</button>
+        <small data-tr="Gönder'e bastığınızda e-posta uygulamanız mesajınız hazır açılır; sitede veri saklanmaz." data-en="Opens your default email client with pre-filled text; no form data is stored on this site.">Gönder'e bastığınızda e-posta uygulamanız mesajınız hazır açılır; sitede veri saklanmaz.</small>
       </form>
     </div>
   </div>
 </section>
 
-<section class="sec" id="uyari">
+<section class="sec" id="uyari" style="background:#fff">
   <div class="wrap">
     <div class="uyari" role="note" aria-labelledby="uyari-baslik">
-      <h2 id="uyari-baslik">⚠ Önemli uyarı</h2>
+      <h2 id="uyari-baslik" data-tr="⚠ Önemli Yasal Uyarı" data-en="⚠ Important Disclaimer">⚠ Önemli Yasal Uyarı</h2>
       <ul>
-        <li><b>Eğitim amaçlıdır.</b> Bu sitedeki tüm içerik, strateji anlatımları, grafikler, test sonuçları ve videolar yalnız eğitim ve araştırma amacıyla paylaşılmaktadır.</li>
-        <li><b>Yatırım tavsiyesi içermez.</b> Buradaki hiçbir bilgi bir menkul kıymeti, fonu, kripto varlığı ya da stratejiyi almak, satmak veya tutmak için öneri değildir. MMFI lisanslı bir yatırım danışmanı, aracı kurum ya da portföy yönetim şirketi değildir.</li>
-        <li><b>Risk size aittir.</b> Bu içerikleri kullanarak alacağınız her yatırım kararının ve işlemin tüm riski ve sorumluluğu tamamen size aittir. Oluşabilecek kayıplardan MMFI sorumlu tutulamaz.</li>
-        <li><b>Geçmiş sonuçlar geleceği göstermez.</b> Paylaşılan rakamlar geçmiş veriye dayalı simülasyonlardır; gerçek piyasada kayma, likidite ve vergi gibi etkiler sonuçları değiştirebilir.</li>
-        <li><b>Kendiniz test edin.</b> Anlatılan kurallar ve sonuçlar olduğu gibi, hiçbir garanti verilmeden paylaşılmaktadır. Gerçek parayla kullanmadan önce kendi verinizde, kendi koşullarınızla mutlaka test edin; sonuçlar sizin denemenizde farklı çıkabilir.</li>
-        <li><b>Araştırma ve geliştirme sürüyor.</b> Stratejiler sürekli yeniden ölçülüyor ve geliştiriliyor; buradaki rakamlar ve anlatımlar zamanla değişebilir, hatalı ya da eksik olabilir.</li>
+        <li data-tr="&lt;b&gt;Eğitim amaçlıdır.&lt;/b&gt; Bu sitedeki tüm içerik, grafikler, olasılık aralıkları, likidite yönü verileri ve videolar yalnız eğitim ve araştırma amacıyla paylaşılmaktadır."
+            data-en="&lt;b&gt;Educational purpose only.&lt;/b&gt; All research, charts, simulations, liquidity flow maps, and videos on this site are provided strictly for educational and informational purposes.">
+          <b>Eğitim amaçlıdır.</b> Bu sitedeki tüm içerik, grafikler, olasılık aralıkları, likidite yönü verileri ve videolar yalnız eğitim ve araştırma amacıyla paylaşılmaktadır.
+        </li>
+        <li data-tr="&lt;b&gt;Yatırım tavsiyesi içermez.&lt;/b&gt; Hiçbir bilgi herhangi bir sermaye piyasası aracını, endeksi, emtiayı veya kripto varlığı almak, satmak ya da tutmak için öneri değildir. MMFI lisanslı bir yatırım danışmanı veya aracı kurum değildir."
+            data-en="&lt;b&gt;Not financial advice.&lt;/b&gt; Nothing presented here constitutes a recommendation to buy, sell, or hold any security, index, commodity, or digital asset. MMFI is not a registered investment advisor or broker.">
+          <b>Yatırım tavsiyesi içermez.</b> Hiçbir bilgi herhangi bir sermaye piyasası aracını, endeksi, emtiayı veya kripto varlığı almak, satmak ya da tutmak için öneri değildir. MMFI lisanslı bir yatırım danışmanı veya aracı kurum değildir.
+        </li>
+        <li data-tr="&lt;b&gt;Geçmiş sonuçlar geleceği göstermez.&lt;/b&gt; Paylaşılan simülasyonlar geçmiş veriye dayanır; gerçek piyasada likidite, kayma, komisyon ve vergi etkileri sonuçları değiştirebilir."
+            data-en="&lt;b&gt;Past performance is no guarantee.&lt;/b&gt; Historical backtests and bootstrapped distributions cannot predict future returns; live slippage, spreads, and taxes affect real outcomes.">
+          <b>Geçmiş sonuçlar geleceği göstermez.</b> Paylaşılan simülasyonlar geçmiş veriye dayanır; gerçek piyasada likidite, kayma, komisyon ve vergi etkileri sonuçları değiştirebilir.
+        </li>
+        <li data-tr="&lt;b&gt;Tüm risk size aittir.&lt;/b&gt; Kendi verinizle ve kendi koşullarınızla test etmeden karar almayın; yetkili bir yatırım danışmanına başvurmanız önerilir."
+            data-en="&lt;b&gt;All trading risk is yours.&lt;/b&gt; Always verify rules independently on your own dataset and consult a licensed financial professional before risking capital.">
+          <b>Tüm risk size aittir.</b> Kendi verinizle ve kendi koşullarınızla test etmeden karar almayın; yetkili bir yatırım danışmanına başvurmanız önerilir.
+        </li>
       </ul>
-      <p class="son">Yatırım kararı vermeden önce yetkili bir yatırım danışmanına başvurmanız önerilir.</p>
+      <p class="son" data-tr="Sermaye Piyasası Kurulu (SPK) mevzuatı kapsamında bu sitede yer alan hiçbir içerik 'Yatırım Tavsiyesi Değildir' (YTD)."
+         data-en="All content is provided as-is without warranty of any kind.">
+        Sermaye Piyasası Kurulu (SPK) mevzuatı kapsamında bu sitede yer alan hiçbir içerik 'Yatırım Tavsiyesi Değildir' (YTD).
+      </p>
     </div>
   </div>
 </section>
@@ -456,45 +641,91 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:80px 0 44px}
 <footer id="iletisim">
   <div class="wrap">
     <div class="fcta">
-      <h3>Yeni stratejiler her videoyla birlikte burada.</h3>
-      <a class="btn btn-lime" href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">Kanala abone ol</a>
+      <h3 data-tr="Yeni araştırmalar ve haftalık analizler her iki kanalda." data-en="New empirical backtests &amp; liquidity studies weekly.">Yeni araştırmalar ve haftalık analizler her iki kanalda.</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-em" href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">🇹🇷 MMFI TR</a>
+        <a class="btn btn-glass" href="https://www.youtube.com/@MMFIResearch" target="_blank" rel="noopener">🇺🇸 MMFI Research EN</a>
+      </div>
     </div>
     <div class="fg">
       <div>
-        <a class="brand" href="#" style="color:#fff"><span class="logo">M</span>MMFI</a>
-        <p>Bağımsız algoritmik işlem araştırma ve eğitim projesi.</p>
+        <a class="brand" href="#"><span class="logo">M</span>MMFI</a>
+        <p data-tr="Bağımsız kantitatif piyasa araştırması ve algoritmik strateji test laboratuvarı."
+           data-en="Independent quantitative market research &amp; algorithmic backtesting lab.">
+          Bağımsız kantitatif piyasa araştırması ve algoritmik strateji test laboratuvarı.
+        </p>
       </div>
       <div>
-        <h5>Takip et</h5>
+        <h5 data-tr="Kanallar &amp; Sosyal Medya" data-en="Channels &amp; Social">Kanallar &amp; Sosyal Medya</h5>
         <ul>
-          <li><a href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.youtube.com/@mmfimultimoneyflowindex" target="_blank" rel="noopener">YouTube TR · @mmfimultimoneyflowindex</a></li>
+          <li><a href="https://www.youtube.com/@MMFIResearch" target="_blank" rel="noopener">YouTube EN · @MMFIResearch</a></li>
           <li><a href="https://www.instagram.com/mmfi_official/" target="_blank" rel="noopener">Instagram · @mmfi_official</a></li>
+          <li><a href="https://www.facebook.com/1408118909048157" target="_blank" rel="noopener">Facebook · MMFI</a></li>
           <li><a href="https://x.com/MMFI_MMFI" target="_blank" rel="noopener">X · @MMFI_MMFI</a></li>
         </ul>
       </div>
       <div>
-        <h5>İletişim ve yasal</h5>
+        <h5 data-tr="İletişim ve Yasal" data-en="Contact &amp; Legal">İletişim ve Yasal</h5>
         <ul>
           <li><a href="mailto:mmfi.iletisim@gmail.com">mmfi.iletisim@gmail.com</a></li>
-          <li><a href="terms.html">Hizmet Şartları</a></li>
-          <li><a href="privacy.html">Gizlilik Politikası</a></li>
+          <li><a href="terms.html" data-tr="Hizmet Şartları" data-en="Terms of Service">Hizmet Şartları</a></li>
+          <li><a href="privacy.html" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</a></li>
         </ul>
       </div>
     </div>
     <div class="legal">
-      <p>MMFI lisanslı bir aracı kurum, portföy yönetim şirketi veya yatırım danışmanı değildir; kimse adına işlem yapmaz. Paylaşılan tüm sonuçlar geçmiş veriye dayalı simülasyondur ve gelecekteki getiriyi garanti etmez.</p>
-      <p>Burada yer alan yatırım bilgi, yorum ve tavsiyeleri yatırım danışmanlığı kapsamında değildir. Yatırım danışmanlığı hizmeti; aracı kurumlar, portföy yönetim şirketleri, mevduat kabul etmeyen bankalar ile müşteri arasında imzalanacak yatırım danışmanlığı sözleşmesi çerçevesinde sunulmaktadır.</p>
-      <p>© 2026 MMFI — Multi Money Flow</p>
+      <p data-tr="MMFI lisanslı bir aracı kurum, portföy yönetim şirketi veya yatırım danışmanı değildir; kimse adına işlem yapmaz. Paylaşılan tüm sonuçlar geçmiş veriye dayalı simülasyondur ve gelecekteki getiriyi garanti etmez."
+         data-en="MMFI is not a licensed broker-dealer, asset manager, or investment advisor and never executes client trades. All results are historical simulations and do not guarantee future performance.">
+        MMFI lisanslı bir aracı kurum, portföy yönetim şirketi veya yatırım danışmanı değildir; kimse adına işlem yapmaz. Paylaşılan tüm sonuçlar geçmiş veriye dayalı simülasyondur ve gelecekteki getiriyi garanti etmez.
+      </p>
+      <p>© 2026 MMFI — Multi Money Flow Index</p>
     </div>
   </div>
 </footer>
+
 <script>
-document.getElementById("fikirForm").addEventListener("submit",function(e){
+function setLang(lang) {
+  var l = (lang === "en") ? "en" : "tr";
+  document.documentElement.lang = l;
+  document.body.classList.remove("lang-tr", "lang-en");
+  document.body.classList.add("lang-" + l);
+  document.getElementById("btnTr").classList.toggle("active", l === "tr");
+  document.getElementById("btnEn").classList.toggle("active", l === "en");
+
+  var nodes = document.querySelectorAll("[data-tr][data-en]");
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    var val = el.getAttribute("data-" + l);
+    if (val !== null) el.innerHTML = val;
+  }
+  var hrefNodes = document.querySelectorAll("[data-tr-href][data-en-href]");
+  for (var j = 0; j < hrefNodes.length; j++) {
+    var hn = hrefNodes[j];
+    hn.setAttribute("href", hn.getAttribute("data-" + l + "-href"));
+  }
+  var ytBtn = document.getElementById("topYtBtn");
+  if (ytBtn) ytBtn.setAttribute("href", l === "en" ? "https://www.youtube.com/@MMFIResearch" : "https://www.youtube.com/@mmfimultimoneyflowindex");
+
+  try { localStorage.setItem("mmfi_lang", l); } catch (e) {}
+}
+
+(function initLang() {
+  var params = new URLSearchParams(location.search);
+  var q = params.get("lang");
+  var saved = "";
+  try { saved = localStorage.getItem("mmfi_lang") || ""; } catch (e) {}
+  if (q === "en" || (!q && saved === "en")) setLang("en");
+})();
+
+document.getElementById("fikirForm").addEventListener("submit", function (e) {
   e.preventDefault();
-  var ad=document.getElementById("fAd").value.trim(),konu=document.getElementById("fKonu").value,m=document.getElementById("fMesaj").value.trim();
-  if(!m){return;}
-  var govde=m+(ad?"\n\n- "+ad:"");
-  location.href="mailto:mmfi.iletisim@gmail.com?subject="+encodeURIComponent("MMFI fikir: "+konu)+"&body="+encodeURIComponent(govde);
+  var ad = document.getElementById("fAd").value.trim(),
+      konu = document.getElementById("fKonu").value,
+      m = document.getElementById("fMesaj").value.trim();
+  if (!m) return;
+  var govde = m + (ad ? "\n\n- " + ad : "");
+  location.href = "mailto:mmfi.iletisim@gmail.com?subject=" + encodeURIComponent("MMFI feedback: " + konu) + "&body=" + encodeURIComponent(govde);
 });
 </script>
 </body>
